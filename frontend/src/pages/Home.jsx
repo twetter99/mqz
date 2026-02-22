@@ -336,6 +336,7 @@ const Home = () => {
 // Component reutilizable para secciones con imagen
 const FeatureSection = ({ image, title, highlight, description, linkText, linkTo, imageLeft }) => {
   const ref = useRef(null);
+  const [imageLoaded, setImageLoaded] = useState(false);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"]
@@ -358,10 +359,14 @@ const FeatureSection = ({ image, title, highlight, description, linkText, linkTo
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.5 }}
               >
+                {!imageLoaded && (
+                  <div className="absolute inset-0 bg-white/5 animate-pulse" />
+                )}
                 <img
                   src={image}
                   alt={title}
-                  className="w-full h-[600px] object-cover"
+                  className={`w-full h-[600px] object-cover transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+                  onLoad={() => setImageLoaded(true)}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
               </motion.div>
