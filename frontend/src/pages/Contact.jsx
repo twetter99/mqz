@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Textarea } from '../components/ui/textarea';
@@ -35,7 +34,7 @@ const Contact = () => {
     try {
       await axios.post(`${API}/contact`, formData);
       setSubmitted(true);
-      toast.success('¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.');
+      toast.success('¡Mensaje enviado! Nos pondremos en contacto pronto.');
       setFormData({ name: '', email: '', phone: '', message: '' });
       
       setTimeout(() => {
@@ -43,244 +42,146 @@ const Contact = () => {
       }, 5000);
     } catch (error) {
       console.error('Error sending message:', error);
-      toast.error('Error al enviar el mensaje. Por favor, inténtalo de nuevo.');
+      toast.error('Error al enviar. Por favor, inténtalo de nuevo.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen bg-black text-white">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden" data-testid="contact-hero">
-        <div className="absolute inset-0 bg-gradient-to-b from-green-900/20 to-transparent"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-12 animate-slide-in-up">
-            <Mail className="mx-auto mb-6 text-green-600 animate-pulse-slow" size={64} />
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 text-shadow-racing">
-              <span className="text-green-600">Contacto</span>
+      <section className="relative pt-40 pb-20" data-testid="contact-hero">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+          <div className="animate-fade-in-up">
+            <h1 className="hero-text mb-8">
+              Hablemos
             </h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              ¿Tienes alguna pregunta? Estamos aquí para ayudarte
+            <p className="text-2xl md:text-3xl text-gray-400 max-w-3xl mx-auto font-light">
+              Estamos aquí para responder a todas tus preguntas
             </p>
           </div>
         </div>
       </section>
 
-      {/* Contact Content */}
-      <section className="py-20 bg-gray-900" data-testid="contact-content">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Contact Info */}
-            <div className="lg:col-span-1 space-y-6">
-              <Card className="bg-gray-800 border-gray-700 racing-card">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <MapPin className="mr-2 text-green-600" size={24} />
-                    Ubicación
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="text-gray-300">
-                  <p>Valencia, España</p>
-                  <p className="text-sm text-gray-400 mt-2">
-                    Competimos en circuitos de toda España y Europa
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-gray-800 border-gray-700 racing-card">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <Phone className="mr-2 text-green-600" size={24} />
-                    Teléfono
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="text-gray-300">
-                  <p>+34 XXX XXX XXX</p>
-                  <p className="text-sm text-gray-400 mt-2">
-                    Lunes a Viernes: 9:00 - 18:00
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-gray-800 border-gray-700 racing-card">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <Mail className="mr-2 text-green-600" size={24} />
-                    Email
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="text-gray-300">
-                  <p>info@mqzcompeticion.com</p>
-                  <p className="text-sm text-gray-400 mt-2">
-                    Respondemos en menos de 24 horas
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-gradient-racing border-green-600">
-                <CardContent className="pt-6">
-                  <h3 className="font-bold text-white mb-2">Horario de Atención</h3>
-                  <div className="space-y-1 text-green-100 text-sm">
-                    <p>Lunes - Viernes: 9:00 - 18:00</p>
-                    <p>Sábados: 10:00 - 14:00</p>
-                    <p>Domingos: Cerrado</p>
-                  </div>
-                </CardContent>
-              </Card>
+      {/* Contact Form - Centrado y Minimalista */}
+      <section className="pb-32" data-testid="contact-content">
+        <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
+          {submitted ? (
+            <div className="glass-card rounded-3xl p-16 text-center animate-scale-in" data-testid="success-message">
+              <CheckCircle className="mx-auto mb-6 text-green-500" size={80} />
+              <h3 className="text-4xl font-bold text-white mb-4">¡Mensaje enviado!</h3>
+              <p className="text-xl text-gray-400">
+                Gracias por contactarnos. Te responderemos pronto.
+              </p>
             </div>
+          ) : (
+            <div className="glass-card rounded-3xl p-12 animate-scale-in">
+              <form onSubmit={handleSubmit} className="space-y-8" data-testid="contact-form">
+                <div className="space-y-3">
+                  <Label htmlFor="name" className="text-gray-300 text-lg">Nombre</Label>
+                  <Input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="bg-white/5 border-white/10 text-white text-lg py-6 rounded-xl focus:border-green-600 focus:ring-green-600"
+                    placeholder="Tu nombre"
+                    data-testid="name-input"
+                  />
+                </div>
 
-            {/* Contact Form */}
-            <div className="lg:col-span-2">
-              <Card className="bg-gray-800 border-gray-700">
-                <CardHeader>
-                  <CardTitle className="text-white text-2xl">Envíanos un Mensaje</CardTitle>
-                  <CardDescription className="text-gray-400">
-                    Completa el formulario y nos pondremos en contacto contigo lo antes posible
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {submitted ? (
-                    <div className="text-center py-12" data-testid="success-message">
-                      <CheckCircle className="mx-auto mb-4 text-green-500" size={64} />
-                      <h3 className="text-2xl font-bold text-white mb-2">¡Mensaje Enviado!</h3>
-                      <p className="text-gray-400">
-                        Gracias por contactarnos. Nos pondremos en contacto contigo pronto.
-                      </p>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form">
-                      <div className="space-y-2">
-                        <Label htmlFor="name" className="text-gray-300">Nombre Completo *</Label>
-                        <Input
-                          id="name"
-                          name="name"
-                          type="text"
-                          required
-                          value={formData.name}
-                          onChange={handleChange}
-                          className="bg-gray-900 border-gray-700 text-white focus:border-green-600"
-                          placeholder="Tu nombre"
-                          data-testid="name-input"
-                        />
-                      </div>
+                <div className="space-y-3">
+                  <Label htmlFor="email" className="text-gray-300 text-lg">Email</Label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="bg-white/5 border-white/10 text-white text-lg py-6 rounded-xl focus:border-green-600 focus:ring-green-600"
+                    placeholder="tu@email.com"
+                    data-testid="email-input"
+                  />
+                </div>
 
-                      <div className="space-y-2">
-                        <Label htmlFor="email" className="text-gray-300">Email *</Label>
-                        <Input
-                          id="email"
-                          name="email"
-                          type="email"
-                          required
-                          value={formData.email}
-                          onChange={handleChange}
-                          className="bg-gray-900 border-gray-700 text-white focus:border-green-600"
-                          placeholder="tu@email.com"
-                          data-testid="email-input"
-                        />
-                      </div>
+                <div className="space-y-3">
+                  <Label htmlFor="phone" className="text-gray-300 text-lg">Teléfono</Label>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="bg-white/5 border-white/10 text-white text-lg py-6 rounded-xl focus:border-green-600 focus:ring-green-600"
+                    placeholder="+34 XXX XXX XXX"
+                    data-testid="phone-input"
+                  />
+                </div>
 
-                      <div className="space-y-2">
-                        <Label htmlFor="phone" className="text-gray-300">Teléfono</Label>
-                        <Input
-                          id="phone"
-                          name="phone"
-                          type="tel"
-                          value={formData.phone}
-                          onChange={handleChange}
-                          className="bg-gray-900 border-gray-700 text-white focus:border-green-600"
-                          placeholder="+34 XXX XXX XXX"
-                          data-testid="phone-input"
-                        />
-                      </div>
+                <div className="space-y-3">
+                  <Label htmlFor="message" className="text-gray-300 text-lg">Mensaje</Label>
+                  <Textarea
+                    id="message"
+                    name="message"
+                    required
+                    value={formData.message}
+                    onChange={handleChange}
+                    className="bg-white/5 border-white/10 text-white text-lg p-6 rounded-xl focus:border-green-600 focus:ring-green-600 min-h-[200px]"
+                    placeholder="Cuéntanos en qué podemos ayudarte..."
+                    data-testid="message-input"
+                  />
+                </div>
 
-                      <div className="space-y-2">
-                        <Label htmlFor="message" className="text-gray-300">Mensaje *</Label>
-                        <Textarea
-                          id="message"
-                          name="message"
-                          required
-                          value={formData.message}
-                          onChange={handleChange}
-                          className="bg-gray-900 border-gray-700 text-white focus:border-green-600 min-h-[150px]"
-                          placeholder="Cuéntanos en qué podemos ayudarte..."
-                          data-testid="message-input"
-                        />
-                      </div>
-
-                      <Button
-                        type="submit"
-                        disabled={loading}
-                        className="w-full bg-green-600 hover:bg-green-700 text-white text-lg py-6"
-                        data-testid="submit-btn"
-                      >
-                        {loading ? (
-                          'Enviando...'
-                        ) : (
-                          <>
-                            Enviar Mensaje
-                            <Send className="ml-2" size={20} />
-                          </>
-                        )}
-                      </Button>
-                    </form>
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-green-600 hover:bg-green-500 text-white text-xl py-7 rounded-xl transition-all duration-500 transform hover:scale-105 shadow-2xl"
+                  data-testid="submit-btn"
+                >
+                  {loading ? 'Enviando...' : (
+                    <>
+                      Enviar mensaje
+                      <Send className="ml-2" size={20} />
+                    </>
                   )}
-                </CardContent>
-              </Card>
+                </Button>
+              </form>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-20 bg-gray-950 relative" data-testid="faq-section">
-        <div className="absolute inset-0 bg-racing-pattern opacity-5"></div>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">Preguntas Frecuentes</h2>
-            <p className="text-xl text-gray-400">Respuestas a las dudas más comunes</p>
-          </div>
+      {/* Info de Contacto - Simple */}
+      <section className="py-32 bg-gradient-mesh" data-testid="contact-info">
+        <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div>
+              <div className="w-20 h-20 bg-green-600/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <MapPin className="text-green-600" size={32} />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">Ubicación</h3>
+              <p className="text-gray-400">Valencia, España</p>
+            </div>
 
-          <div className="space-y-6">
-            <Card className="bg-gray-800 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-white">¿Qué nivel se necesita para unirse al equipo?</CardTitle>
-              </CardHeader>
-              <CardContent className="text-gray-300">
-                Aceptamos pilotos de todos los niveles, desde iniciación hasta profesionales. 
-                Tenemos programas adaptados para cada etapa del desarrollo del piloto.
-              </CardContent>
-            </Card>
+            <div>
+              <div className="w-20 h-20 bg-green-600/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Phone className="text-green-600" size={32} />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">Teléfono</h3>
+              <p className="text-gray-400">+34 XXX XXX XXX</p>
+            </div>
 
-            <Card className="bg-gray-800 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-white">¿Qué incluyen los programas de entrenamiento?</CardTitle>
-              </CardHeader>
-              <CardContent className="text-gray-300">
-                Nuestros programas incluyen entrenamiento técnico en pista, preparación física y nutricional, 
-                análisis de telemetría, coaching personalizado y participación en competiciones.
-              </CardContent>
-            </Card>
-
-            <Card className="bg-gray-800 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-white">¿Dónde se realizan los entrenamientos?</CardTitle>
-              </CardHeader>
-              <CardContent className="text-gray-300">
-                Entrenamos en los principales circuitos de karting de España, principalmente en la zona de Valencia 
-                y también en otros circuitos nacionales según el calendario de competiciones.
-              </CardContent>
-            </Card>
-
-            <Card className="bg-gray-800 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-white">¿Cómo puedo solicitar más información?</CardTitle>
-              </CardHeader>
-              <CardContent className="text-gray-300">
-                Puedes contactarnos a través del formulario en esta página, por email a info@mqzcompeticion.com, 
-                o llamando a nuestro teléfono. Estaremos encantados de resolver todas tus dudas.
-              </CardContent>
-            </Card>
+            <div>
+              <div className="w-20 h-20 bg-green-600/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Mail className="text-green-600" size={32} />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">Email</h3>
+              <p className="text-gray-400">info@mqzcompeticion.com</p>
+            </div>
           </div>
         </div>
       </section>
