@@ -168,7 +168,7 @@ const Home = () => {
         <section className="py-20 bg-gray-950 relative overflow-hidden" data-testid="upcoming-race-section">
           <div className="absolute inset-0 bg-racing-pattern opacity-10"></div>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="bg-gradient-to-r from-red-600 to-red-800 rounded-2xl p-8 md:p-12 shadow-2xl">
+            <div className="bg-gradient-to-r from-green-600 to-green-800 rounded-2xl p-8 md:p-12 shadow-2xl">
               <div className="flex flex-col md:flex-row items-center justify-between">
                 <div className="mb-6 md:mb-0">
                   <div className="inline-block bg-white text-green-600 px-4 py-2 rounded-full text-sm font-bold mb-4">

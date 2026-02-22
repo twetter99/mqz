@@ -150,7 +150,7 @@ const Achievements = () => {
                 <div key={year} className="animate-slide-in-up" style={{ animationDelay: `${yearIndex * 0.1}s` }}>
                   <div className="flex items-center mb-8">
                     <div className="text-4xl font-bold text-green-600 mr-4">{year}</div>
-                    <div className="flex-1 h-1 bg-gradient-to-r from-red-600 to-transparent"></div>
+                    <div className="flex-1 h-1 bg-gradient-to-r from-green-600 to-transparent"></div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -201,7 +201,7 @@ const Achievements = () => {
       </section>
 
       {/* Legacy Section */}
-      <section className="py-20 bg-gradient-to-b from-gray-900 to-red-900/30" data-testid="legacy-section">
+      <section className="py-20 bg-gradient-to-b from-gray-900 to-green-900/30" data-testid="legacy-section">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Award className="mx-auto mb-6 text-yellow-500" size={56} />
           <h2 className="text-4xl font-bold text-white mb-6">

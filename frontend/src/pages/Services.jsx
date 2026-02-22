@@ -38,7 +38,7 @@ const Services = () => {
     <div className="min-h-screen bg-gray-950 text-white">
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 overflow-hidden" data-testid="services-hero">
-        <div className="absolute inset-0 bg-gradient-to-b from-red-900/20 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-green-900/20 to-transparent"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12 animate-slide-in-up">
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-shadow-racing">

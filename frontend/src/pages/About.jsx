@@ -40,7 +40,7 @@ const About = () => {
     <div className="min-h-screen bg-gray-950 text-white">
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 overflow-hidden" data-testid="about-hero">
-        <div className="absolute inset-0 bg-gradient-to-b from-red-900/20 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-green-900/20 to-transparent"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12 animate-slide-in-up">
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-shadow-racing">
@@ -94,7 +94,7 @@ const About = () => {
         <div className="absolute inset-0 bg-racing-pattern opacity-5"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <Card className="bg-gradient-to-br from-red-900/30 to-gray-800 border-green-600/50 racing-card">
+            <Card className="bg-gradient-to-br from-green-900/30 to-gray-800 border-green-600/50 racing-card">
               <CardHeader>
                 <CardTitle className="text-3xl text-white flex items-center">
                   <Target className="mr-3 text-green-600" size={32} />
@@ -113,7 +113,7 @@ const About = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-gray-800 to-red-900/30 border-green-600/50 racing-card">
+            <Card className="bg-gradient-to-br from-gray-800 to-green-900/30 border-green-600/50 racing-card">
               <CardHeader>
                 <CardTitle className="text-3xl text-white flex items-center">
                   <Award className="mr-3 text-green-600" size={32} />
