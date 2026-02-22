@@ -61,15 +61,15 @@ const Footer = () => {
             <h3 className="text-white font-semibold mb-4">Contacto</h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start space-x-2">
-                <MapPin size={16} className="text-red-600 mt-1 flex-shrink-0" />
+                <MapPin size={16} className="text-green-600 mt-1 flex-shrink-0" />
                 <span>Valencia, España</span>
               </li>
               <li className="flex items-center space-x-2">
-                <Phone size={16} className="text-red-600 flex-shrink-0" />
+                <Phone size={16} className="text-green-600 flex-shrink-0" />
                 <span>+34 XXX XXX XXX</span>
               </li>
               <li className="flex items-center space-x-2">
-                <Mail size={16} className="text-red-600 flex-shrink-0" />
+                <Mail size={16} className="text-green-600 flex-shrink-0" />
                 <span>info@mqzcompeticion.com</span>
               </li>
             </ul>
