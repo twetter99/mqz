@@ -3,6 +3,7 @@ import { Trophy, Medal, Award, Star, Filter } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { motion, useInView } from 'framer-motion';
+import { StatSkeleton, AchievementSkeleton } from '../components/Skeleton';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -128,7 +129,15 @@ const Achievements = () => {
       <section className="py-16 bg-gradient-mesh" data-testid="stats-section">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
+            {loading ? (
+              <>
+                <StatSkeleton />
+                <StatSkeleton />
+                <StatSkeleton />
+                <StatSkeleton />
+              </>
+            ) : (
+              stats.map((stat, index) => (
               <FadeInWhenVisible key={index} delay={index * 0.1}>
                 <motion.div 
                   className="text-center glass-card rounded-3xl p-8"
@@ -153,7 +162,8 @@ const Achievements = () => {
                   <div className="text-gray-400 font-medium text-sm">{stat.label}</div>
                 </motion.div>
               </FadeInWhenVisible>
-            ))}
+            ))
+            )}
           </div>
         </div>
       </section>
@@ -190,7 +200,19 @@ const Achievements = () => {
       <section className="py-32 relative" data-testid="timeline-section">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           {loading ? (
-            <div className="text-center text-gray-400 text-xl">Cargando...</div>
+            <div className="space-y-24">
+              <div>
+                <div className="flex items-center mb-12">
+                  <div className="w-32 h-12 bg-white/5 rounded-lg animate-pulse mr-6" />
+                  <div className="flex-1 h-1 bg-gradient-to-r from-yellow-500/20 to-transparent rounded-full" />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <AchievementSkeleton />
+                  <AchievementSkeleton />
+                  <AchievementSkeleton />
+                </div>
+              </div>
+            </div>
           ) : (
             <div className="space-y-24">
               {Object.keys(achievementsByYear).sort((a, b) => b - a).map((year, yearIndex) => (
