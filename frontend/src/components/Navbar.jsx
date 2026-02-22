@@ -39,7 +39,7 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <div className="text-2xl font-bold">
-              <span className="text-red-600">MQZ</span>
+              <span className="text-green-600">MQZ</span>
               <span className="text-white"> Competición</span>
             </div>
           </Link>
@@ -52,7 +52,7 @@ const Navbar = () => {
                 to={link.path}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                   isActive(link.path)
-                    ? 'bg-red-600 text-white'
+                    ? 'bg-green-600 text-white'
                     : 'text-gray-300 hover:text-white hover:bg-gray-800'
                 }`}
               >
@@ -60,7 +60,7 @@ const Navbar = () => {
               </Link>
             ))}
             <Link to="/contacto">
-              <Button className="ml-4 bg-red-600 hover:bg-red-700 text-white" data-testid="navbar-contact-btn">
+              <Button className="ml-4 bg-green-600 hover:bg-green-700 text-white" data-testid="navbar-contact-btn">
                 Contacto
               </Button>
             </Link>
@@ -88,7 +88,7 @@ const Navbar = () => {
                 onClick={() => setIsOpen(false)}
                 className={`block px-4 py-3 rounded-lg text-sm font-medium transition-all ${
                   isActive(link.path)
-                    ? 'bg-red-600 text-white'
+                    ? 'bg-green-600 text-white'
                     : 'text-gray-300 hover:bg-gray-800 hover:text-white'
                 }`}
               >
@@ -96,7 +96,7 @@ const Navbar = () => {
               </Link>
             ))}
             <Link to="/contacto" onClick={() => setIsOpen(false)}>
-              <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
+              <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
                 Contacto
               </Button>
             </Link>
