@@ -6,63 +6,48 @@ const Gallery = () => {
 
   const images = [
     {
-      url: 'https://images.unsplash.com/photo-1729881881822-1daef4772bf8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwzfHxrYXJ0aW5nJTIwcmFjaW5nfGVufDB8fHx8MTc3MTc2NDU0MHww&ixlib=rb-4.1.0&q=85',
-      title: 'Acción en pista',
+      url: 'https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/cc5ztt3l_IMG_1368.heic',
+      title: 'Kart de competición MQZ',
+      category: 'Equipamiento'
+    },
+    {
+      url: 'https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/wfhpq7pl_IMG_1370.heic',
+      title: 'Paddock del equipo',
       category: 'Competición'
     },
     {
-      url: 'https://images.unsplash.com/photo-1638820371262-862f2a0bde6b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwzfHxtb3RvcnNwb3J0JTIwcmFjaW5nfGVufDB8fHx8MTc3MTc2NDU0NHww&ixlib=rb-4.1.0&q=85',
-      title: 'Motorsport profesional',
-      category: 'Equipo'
+      url: 'https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/yrkmv566_IMG_1369.heic',
+      title: 'Trabajo técnico',
+      category: 'Taller'
     },
     {
-      url: 'https://images.unsplash.com/photo-1638820371343-53450bb1569c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwxfHxtb3RvcnNwb3J0JTIwcmFjaW5nfGVufDB8fHx8MTc3MTc2NDU0NHww&ixlib=rb-4.1.0&q=85',
+      url: 'https://customer-assets.emergentagant.com/job_vigorous-vaughan-2/artifacts/shk6emfy_IMG_1367.heic',
+      title: 'Setup completo',
+      category: 'Logística'
+    },
+    {
+      url: 'https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/ycfqen4d_IMG_1371.heic',
+      title: 'Camión del equipo',
+      category: 'Logística'
+    },
+    {
+      url: 'https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/wfhpq7pl_IMG_1370.heic',
       title: 'En el circuito',
       category: 'Competición'
     },
     {
-      url: 'https://images.unsplash.com/photo-1728487933621-7cee925c9505?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHw0fHxrYXJ0aW5nJTIwcmFjaW5nfGVufDB8fHx8MTc3MTc2NDU0MHww&ixlib=rb-4.1.0&q=85',
-      title: 'Competición intensa',
-      category: 'Competición'
+      url: 'https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/cc5ztt3l_IMG_1368.heic',
+      title: 'Kart preparado',
+      category: 'Equipamiento'
     },
     {
-      url: 'https://images.pexels.com/photos/5640501/pexels-photo-5640501.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-      title: 'Trabajo en equipo',
-      category: 'Equipo'
-    },
-    {
-      url: 'https://images.pexels.com/photos/5640511/pexels-photo-5640511.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-      title: 'Preparación del kart',
+      url: 'https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/yrkmv566_IMG_1369.heic',
+      title: 'Mecánica de precisión',
       category: 'Taller'
     },
     {
-      url: 'https://images.unsplash.com/photo-1728487899869-933ee5f2b325?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxrYXJ0aW5nJTIwcmFjaW5nfGVufDB8fHx8MTc3MTc2NDU0MHww&ixlib=rb-4.1.0&q=85',
-      title: 'Instalaciones',
-      category: 'Circuito'
-    },
-    {
-      url: 'https://images.pexels.com/photos/7459696/pexels-photo-7459696.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-      title: 'Centro de entrenamiento',
-      category: 'Instalaciones'
-    },
-    {
-      url: 'https://images.pexels.com/photos/7459690/pexels-photo-7459690.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-      title: 'Preparación física',
-      category: 'Entrenamiento'
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1638820371370-da1816ec56af?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHw0fHxtb3RvcnNwb3J0JTIwcmFjaW5nfGVufDB8fHx8MTc3MTc2NDU0NHww&ixlib=rb-4.1.0&q=85',
-      title: 'Velocidad máxima',
-      category: 'Competición'
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1638820371354-17dfe5c146ac?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwyfHxtb3RvcnNwb3J0JTIwcmFjaW5nfGVufDB8fHx8MTc3MTc2NDU0NHww&ixlib=rb-4.1.0&q=85',
-      title: 'Acción extrema',
-      category: 'Competición'
-    },
-    {
-      url: 'https://images.pexels.com/photos/235333/pexels-photo-235333.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-      title: 'Espíritu competitivo',
+      url: 'https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/shk6emfy_IMG_1367.heic',
+      title: 'Día de carrera',
       category: 'Competición'
     }
   ];
