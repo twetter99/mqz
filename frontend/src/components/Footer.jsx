@@ -9,10 +9,11 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Logo y descripción */}
           <div>
-            <div className="text-2xl font-bold mb-4">
-              <span className="text-green-600">MQZ</span>
-              <span className="text-white"> Competición</span>
-            </div>
+            <img 
+              src="/logo-mqz.png" 
+              alt="MQZ Competición" 
+              className="h-12 w-auto mb-4"
+            />
             <p className="text-sm text-gray-400 mb-4">
               Equipo profesional de motorsport dedicado a la excelencia en competición y formación de pilotos.
             </p>
