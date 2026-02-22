@@ -171,7 +171,7 @@ const Contact = () => {
                 <MapPin className="text-green-600" size={32} />
               </div>
               <h3 className="text-xl font-bold text-white mb-3">Ubicación</h3>
-              <p className="text-gray-400">Valencia, España</p>
+              <p className="text-gray-400">Circuito de Meco, Madrid</p>
             </div>
 
             <div>
@@ -179,7 +179,7 @@ const Contact = () => {
                 <Phone className="text-green-600" size={32} />
               </div>
               <h3 className="text-xl font-bold text-white mb-3">Teléfono</h3>
-              <p className="text-gray-400">+34 XXX XXX XXX</p>
+              <p className="text-gray-400">+34 670 751 363</p>
             </div>
 
             <div>
@@ -187,7 +187,7 @@ const Contact = () => {
                 <Mail className="text-green-600" size={32} />
               </div>
               <h3 className="text-xl font-bold text-white mb-3">Email</h3>
-              <p className="text-gray-400">info@mqzcompeticion.com</p>
+              <p className="text-gray-400">info@marquezcompeticion.com</p>
             </div>
           </div>
         </div>
