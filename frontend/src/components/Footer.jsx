@@ -10,23 +10,23 @@ const Footer = () => {
           {/* Logo y descripción */}
           <div>
             <div className="text-2xl font-bold mb-4">
-              <span className="text-red-600">MQZ</span>
+              <span className="text-green-600">MQZ</span>
               <span className="text-white"> Competición</span>
             </div>
             <p className="text-sm text-gray-400 mb-4">
               Equipo profesional de motorsport dedicado a la excelencia en competición y formación de pilotos.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="hover:text-red-600 transition-colors">
+              <a href="#" className="hover:text-green-600 transition-colors">
                 <Facebook size={20} />
               </a>
-              <a href="#" className="hover:text-red-600 transition-colors">
+              <a href="#" className="hover:text-green-600 transition-colors">
                 <Instagram size={20} />
               </a>
-              <a href="#" className="hover:text-red-600 transition-colors">
+              <a href="#" className="hover:text-green-600 transition-colors">
                 <Twitter size={20} />
               </a>
-              <a href="#" className="hover:text-red-600 transition-colors">
+              <a href="#" className="hover:text-green-600 transition-colors">
                 <Youtube size={20} />
               </a>
             </div>
@@ -36,11 +36,11 @@ const Footer = () => {
           <div>
             <h3 className="text-white font-semibold mb-4">Enlaces Rápidos</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/sobre-nosotros" className="hover:text-red-600 transition-colors">Sobre Nosotros</Link></li>
-              <li><Link to="/servicios" className="hover:text-red-600 transition-colors">Servicios</Link></li>
-              <li><Link to="/palmares" className="hover:text-red-600 transition-colors">Palmarés</Link></li>
-              <li><Link to="/equipo" className="hover:text-red-600 transition-colors">Equipo</Link></li>
-              <li><Link to="/proximas-carreras" className="hover:text-red-600 transition-colors">Próximas Carreras</Link></li>
+              <li><Link to="/sobre-nosotros" className="hover:text-green-600 transition-colors">Sobre Nosotros</Link></li>
+              <li><Link to="/servicios" className="hover:text-green-600 transition-colors">Servicios</Link></li>
+              <li><Link to="/palmares" className="hover:text-green-600 transition-colors">Palmarés</Link></li>
+              <li><Link to="/equipo" className="hover:text-green-600 transition-colors">Equipo</Link></li>
+              <li><Link to="/proximas-carreras" className="hover:text-green-600 transition-colors">Próximas Carreras</Link></li>
             </ul>
           </div>
 
@@ -48,11 +48,11 @@ const Footer = () => {
           <div>
             <h3 className="text-white font-semibold mb-4">Servicios</h3>
             <ul className="space-y-2 text-sm">
-              <li><span className="hover:text-red-600 transition-colors cursor-pointer">Entrenamiento</span></li>
-              <li><span className="hover:text-red-600 transition-colors cursor-pointer">Preparación Física</span></li>
-              <li><span className="hover:text-red-600 transition-colors cursor-pointer">Nutrición</span></li>
-              <li><span className="hover:text-red-600 transition-colors cursor-pointer">Competición</span></li>
-              <li><span className="hover:text-red-600 transition-colors cursor-pointer">Coaching</span></li>
+              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Entrenamiento</span></li>
+              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Preparación Física</span></li>
+              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Nutrición</span></li>
+              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Competición</span></li>
+              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Coaching</span></li>
             </ul>
           </div>
 
