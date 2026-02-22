@@ -17,13 +17,12 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { name: 'Inicio', path: '/' },
-    { name: 'Sobre Nosotros', path: '/sobre-nosotros' },
     { name: 'Servicios', path: '/servicios' },
-    { name: 'Palmarés', path: '/palmares' },
-    { name: 'Próximas Carreras', path: '/proximas-carreras' },
     { name: 'Equipo', path: '/equipo' },
-    { name: 'Galería', path: '/galeria' },
+    { name: 'Escuela', path: '/escuela' },
+    { name: 'Físico', path: '/fisico' },
+    { name: 'Venta', path: '/venta' },
+    { name: 'Contacto', path: '/contacto' },
   ];
 
   const isActive = (path) => location.pathname === path;
@@ -64,7 +63,7 @@ const Navbar = () => {
             ))}
             <Link to="/contacto">
               <Button className="ml-4 bg-green-600 hover:bg-green-700 text-white" data-testid="navbar-contact-btn">
-                Contacto
+                Habla con nosotros
               </Button>
             </Link>
           </div>
