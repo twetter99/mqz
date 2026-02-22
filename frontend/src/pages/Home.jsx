@@ -99,8 +99,8 @@ const Home = () => {
         >
           <div className="absolute inset-0 bg-gradient-to-b from-black via-black/60 to-black z-10"></div>
           <motion.img
-            src="https://images.unsplash.com/photo-1729881881822-1daef4772bf8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwzfHxrYXJ0aW5nJTIwcmFjaW5nfGVufDB8fHx8MTc3MTc2NDU0MHww&ixlib=rb-4.1.0&q=85"
-            alt="Racing"
+            src="https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/wfhpq7pl_IMG_1370.heic"
+            alt="MQZ Competición en evento"
             className="w-full h-full object-cover"
             style={{ scale }}
           />
@@ -203,9 +203,9 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Feature 1 - Pinned Section con Parallax */}
+      {/* Feature 1 - Kart en competición */}
       <FeatureSection
-        image="https://images.unsplash.com/photo-1638820371262-862f2a0bde6b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwzfHxtb3RvcnNwb3J0JTIwcmFjaW5nfGVufDB8fHx8MTc3MTc2NDU0NHww&ixlib=rb-4.1.0&q=85"
+        image="https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/cc5ztt3l_IMG_1368.heic"
         title="Competición de"
         highlight="alto nivel"
         description="Participamos en campeonatos nacionales y europeos con el equipo técnico más preparado."
@@ -214,9 +214,9 @@ const Home = () => {
         imageLeft={true}
       />
 
-      {/* Feature 2 */}
+      {/* Feature 2 - Trabajo técnico */}
       <FeatureSection
-        image="https://images.pexels.com/photos/7459696/pexels-photo-7459696.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        image="https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/yrkmv566_IMG_1369.heic"
         title="Formación"
         highlight="integral"
         description="Primer equipo en España con departamento dedicado a preparación física y nutrición."
@@ -317,6 +317,7 @@ const Home = () => {
   );
 };
 
+// Component reutilizable para secciones con imagen
 // Component reutilizable para secciones con imagen
 const FeatureSection = ({ image, title, highlight, description, linkText, linkTo, imageLeft }) => {
   const ref = useRef(null);
