@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle } from 'lucide-react';
 import { Badge } from '../components/ui/badge';
+import { GridSkeleton, CardSkeleton } from '../components/Skeleton';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -44,7 +45,7 @@ const Services = () => {
       <section className="pb-32" data-testid="services-grid">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           {loading ? (
-            <div className="text-center text-gray-400 text-xl">Cargando...</div>
+            <GridSkeleton count={6} SkeletonComponent={CardSkeleton} columns={3} />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {services.map((service, index) => (
