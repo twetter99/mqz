@@ -4,6 +4,7 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Textarea } from '../components/ui/textarea';
 import { Button } from '../components/ui/button';
+import { ButtonSpinner } from '../components/Skeleton';
 import axios from 'axios';
 import { toast } from 'sonner';
 
@@ -139,10 +140,15 @@ const Contact = () => {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-green-600 hover:bg-green-500 text-white text-xl py-7 rounded-xl transition-all duration-500 transform hover:scale-105 shadow-2xl"
+                  className="w-full bg-green-600 hover:bg-green-500 text-white text-xl py-7 rounded-xl transition-all duration-500 transform hover:scale-105 shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
                   data-testid="submit-btn"
                 >
-                  {loading ? 'Enviando...' : (
+                  {loading ? (
+                    <>
+                      <ButtonSpinner size="md" />
+                      <span>Enviando...</span>
+                    </>
+                  ) : (
                     <>
                       Enviar mensaje
                       <Send className="ml-2" size={20} />
