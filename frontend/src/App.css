@@ -153,9 +153,16 @@
   animation: speedLines 1.5s linear infinite;
 }
 
-/* Smooth scroll */
+/* Smooth Scroll Behavior */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Webkit Smooth Scrolling */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Ocultar scrollbar pero mantener funcionalidad */
@@ -164,7 +171,7 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #1f2937;
+  background: #000;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -174,6 +181,11 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #15803d;
+}
+
+/* Disable scroll snap for smooth parallax */
+body {
+  overscroll-behavior-y: none;
 }
 
 /* Background Effects - Estilo Apple */
