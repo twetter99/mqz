@@ -38,10 +38,11 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
-            <div className="text-2xl font-bold">
-              <span className="text-green-600">MQZ</span>
-              <span className="text-white"> Competición</span>
-            </div>
+            <img 
+              src="/logo-mqz.png" 
+              alt="MQZ Competición" 
+              className="h-10 md:h-12 w-auto"
+            />
           </Link>
 
           {/* Desktop Menu */}
