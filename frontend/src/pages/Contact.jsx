@@ -59,7 +59,8 @@ const Contact = () => {
               Hablemos
             </h1>
             <p className="text-2xl md:text-3xl text-gray-400 max-w-3xl mx-auto font-light">
-              Estamos aquí para responder a todas tus preguntas
+              Si quieres unirte al equipo, matricularte en la escuela o simplemente saber más, escríbenos.<br/>
+              <span className="text-green-600">Respondemos en menos de 24h.</span>
             </p>
           </div>
         </div>
