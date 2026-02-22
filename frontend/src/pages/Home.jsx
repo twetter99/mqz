@@ -1,13 +1,11 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play, ChevronDown } from 'lucide-react';
+import { ArrowRight, Trophy, Target, Users, Calendar } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
-import { StatSkeleton, CardSkeleton, ImageSkeleton } from '../components/Skeleton';
-import axios from 'axios';
+import { StatSkeleton } from '../components/Skeleton';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
 
 // Component con animación al entrar en viewport
 const FadeInWhenVisible = ({ children, delay = 0 }) => {
@@ -27,77 +25,68 @@ const FadeInWhenVisible = ({ children, delay = 0 }) => {
 };
 
 const Home = () => {
-  const [achievements, setAchievements] = useState([]);
-  const [upcomingRace, setUpcomingRace] = useState(null);
-  const [loading, setLoading] = useState(true);
-  
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"]
   });
 
-  // Parallax effects con diferentes velocidades
   const y1 = useTransform(scrollYProgress, [0, 1], [0, 300]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [1, 0.5, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.8]);
 
-  // Spring animation para suavidad
   const springConfig = { stiffness: 100, damping: 30, restDelta: 0.001 };
   const y1Spring = useSpring(y1, springConfig);
-  const y2Spring = useSpring(y2, springConfig);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const [achievementsRes, racesRes] = await Promise.all([
-          axios.get(`${API}/achievements`),
-          axios.get(`${API}/races/upcoming`)
-        ]);
-        setAchievements(achievementsRes.data.slice(0, 3));
-        if (racesRes.data.length > 0) {
-          setUpcomingRace(racesRes.data[0]);
-        }
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
-  }, []);
+  const stats = [
+    { number: '4', label: 'Campeonatos', icon: Trophy },
+    { number: '7', label: 'Pilotos activos', icon: Users },
+    { number: '2', label: 'Categorías', icon: Target },
+    { number: '2018', label: 'Establecido', icon: Calendar },
+  ];
+
+  const services = [
+    {
+      number: '01',
+      title: 'Preparación Técnica',
+      description: 'Mecánica de competición, puesta a punto de chasis y motor. Cada kart sale del box en condiciones óptimas.'
+    },
+    {
+      number: '02',
+      title: 'Ingeniería de Datos',
+      description: 'Análisis de telemetría, gestión de neumáticos y estrategia de carrera basada en datos reales.'
+    },
+    {
+      number: '03',
+      title: 'Mentoría de Piloto',
+      description: 'Coaching individualizado con pilotos y técnicos experimentados. Vídeo análisis y debriefing post-carrera.'
+    },
+    {
+      number: '04',
+      title: 'Logística Integral',
+      description: 'Transporte, paddock y gestión completa del programa de carreras. Tú solo te preocupas de pilotar.'
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-black text-white overflow-hidden">
-      {/* Hero Section con Parallax Cinematográfico */}
+      {/* Hero Section */}
       <section 
         ref={heroRef}
-        className="relative h-screen flex items-center justify-center overflow-hidden"
+        className="relative min-h-screen flex items-center justify-center overflow-hidden"
         data-testid="hero-section"
       >
-        {/* Glow Effects Animados */}
+        {/* Glow Effects */}
         <motion.div 
           className="glow-green top-1/4 left-1/4"
-          style={{ y: y2Spring }}
           animate={{ 
             scale: [1, 1.2, 1],
             opacity: [0.3, 0.5, 0.3]
           }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         />
-        <motion.div 
-          className="glow-green top-1/2 right-1/4"
-          style={{ y: y1Spring }}
-          animate={{ 
-            scale: [1.2, 1, 1.2],
-            opacity: [0.5, 0.3, 0.5]
-          }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        />
         
-        {/* Background con Parallax */}
+        {/* Background */}
         <motion.div 
           className="absolute inset-0 z-0"
           style={{ y: y1Spring }}
@@ -105,305 +94,193 @@ const Home = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-black via-black/60 to-black z-10"></div>
           <motion.img
             src="https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/wfhpq7pl_IMG_1370.heic"
-            alt="MQZ Competición en evento"
-            className="w-full h-full object-cover"
+            alt="MQZ Competición"
+            className="w-full h-full object-cover opacity-40"
             style={{ scale }}
           />
         </motion.div>
 
-        {/* Content con fade out al scroll */}
+        {/* Content */}
         <motion.div 
           className="relative z-20 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center"
-          style={{ opacity, y: y2Spring }}
+          style={{ opacity }}
         >
-          <motion.h1 
-            className="hero-text mb-8"
-            initial={{ opacity: 0, y: 100 }}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="inline-flex items-center gap-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full px-6 py-3 mb-8"
           >
-            La excelencia
-            <br />
-            en <span className="hero-text-green">motorsport</span>
+            <div className="w-2 h-2 bg-green-600 rounded-full animate-pulse"></div>
+            <span className="text-sm text-gray-300">Professional Karting Team · Est. 2018</span>
+          </motion.div>
+
+          <motion.h1 
+            className="text-7xl md:text-8xl font-bold mb-6 leading-tight"
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.4 }}
+          >
+            Nace para <span className="hero-text-green">ganar.</span>
           </motion.h1>
           
           <motion.p 
-            className="text-2xl md:text-3xl text-gray-400 mb-12 max-w-3xl mx-auto font-light"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto font-light leading-relaxed"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.6 }}
           >
-            Donde la velocidad se encuentra con la precisión
+            Equipo de karting de alta competición basado en Meco, Madrid.<br/>
+            Preparación técnica, mentoría y desarrollo integral del piloto.
           </motion.p>
           
           <motion.div 
             className="flex flex-col sm:flex-row gap-6 justify-center items-center"
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 1, delay: 0.8 }}
           >
-            <Link to="/servicios">
+            <Link to="/equipo">
               <Button 
                 size="lg" 
                 className="bg-green-600 hover:bg-green-500 text-white text-lg px-10 py-7 rounded-full transition-all duration-500 transform hover:scale-105 shadow-2xl hover:shadow-green-600/50"
-                data-testid="hero-services-btn"
               >
-                Descubre más
+                Conoce el equipo
                 <ArrowRight className="ml-2" size={20} />
               </Button>
             </Link>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="border-2 border-white/20 text-white hover:bg-white/10 text-lg px-10 py-7 rounded-full backdrop-blur-sm transition-all duration-500"
-              data-testid="hero-video-btn"
-            >
-              <Play className="mr-2" size={20} />
-              Ver en acción
-            </Button>
-          </motion.div>
-
-          {/* Scroll Indicator Animado */}
-          <motion.div 
-            className="absolute bottom-12 left-1/2 transform -translate-x-1/2"
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <ChevronDown className="text-white/50" size={32} />
+            <Link to="/servicios">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-2 border-white/20 text-white hover:bg-white/10 text-lg px-10 py-7 rounded-full backdrop-blur-sm transition-all duration-500"
+              >
+                Nuestros servicios
+              </Button>
+            </Link>
           </motion.div>
         </motion.div>
       </section>
 
-      {/* Stats Section con Scroll-triggered Animation */}
-      <section className="py-32 relative bg-black" data-testid="stats-section">
+      {/* Stats */}
+      <section className="py-20 relative bg-black border-y border-white/5" data-testid="stats-section">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {loading ? (
-              // Skeleton loaders para stats
-              <>
-                <StatSkeleton />
-                <StatSkeleton />
-                <StatSkeleton />
-                <StatSkeleton />
-              </>
-            ) : (
-              [
-                { number: '15+', label: 'Años de experiencia' },
-                { number: '50+', label: 'Trofeos ganados' },
-                { number: '100+', label: 'Pilotos entrenados' },
-                { number: '25+', label: 'Carreras al año' }
-              ].map((stat, index) => (
+            {stats.map((stat, index) => (
               <FadeInWhenVisible key={index} delay={index * 0.1}>
                 <motion.div 
-                  className="text-center glass-card rounded-3xl p-8"
-                  whileHover={{ scale: 1.05, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  data-testid={`stat-${index}`}
+                  className="text-center"
+                  whileHover={{ y: -5 }}
                 >
-                  <motion.div 
-                    className="text-5xl md:text-6xl font-bold mb-3 hero-text-green"
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                  >
-                    {stat.number}
-                  </motion.div>
-                  <div className="text-gray-400 text-sm md:text-base">{stat.label}</div>
+                  <div className="text-5xl md:text-6xl font-bold mb-2 hero-text-green">{stat.number}</div>
+                  <div className="text-gray-400 text-sm">{stat.label}</div>
                 </motion.div>
               </FadeInWhenVisible>
-            ))
-            )}
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Feature 1 - Kart en competición */}
-      <FeatureSection
-        image="https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/cc5ztt3l_IMG_1368.heic"
-        title="Competición de"
-        highlight="alto nivel"
-        description="Participamos en campeonatos nacionales y europeos con el equipo técnico más preparado."
-        linkText="Ver logros"
-        linkTo="/palmares"
-        imageLeft={true}
-      />
-
-      {/* Feature 2 - Trabajo técnico */}
-      <FeatureSection
-        image="https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/yrkmv566_IMG_1369.heic"
-        title="Formación"
-        highlight="integral"
-        description="Primer equipo en España con departamento dedicado a preparación física y nutrición."
-        linkText="Nuestros servicios"
-        linkTo="/servicios"
-        imageLeft={false}
-      />
-
-      {/* Próxima Carrera con Scroll Animation */}
-      {upcomingRace && (
-        <section className="py-32 relative bg-gradient-mesh" data-testid="upcoming-race-section">
-          <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
-            <FadeInWhenVisible>
-              <motion.div 
-                className="glass-card rounded-3xl p-12 md:p-16"
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.3 }}
-              >
-                <motion.div 
-                  className="inline-block bg-green-600 text-white px-6 py-2 rounded-full text-sm font-bold mb-6"
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  PRÓXIMA CARRERA
-                </motion.div>
-                <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                  {upcomingRace.event_name}
-                </h2>
-                <p className="text-xl text-gray-400 mb-6">
-                  {upcomingRace.circuit} • {upcomingRace.location}
-                </p>
-                <p className="text-2xl text-green-500 font-semibold mb-8">
-                  {new Date(upcomingRace.race_date).toLocaleDateString('es-ES', { 
-                    day: 'numeric', 
-                    month: 'long', 
-                    year: 'numeric' 
-                  })}
-                </p>
-                <Link to="/proximas-carreras">
-                  <Button 
-                    size="lg"
-                    className="bg-green-600 hover:bg-green-500 text-white px-10 py-6 rounded-full text-lg transition-all duration-500 transform hover:scale-105"
-                    data-testid="view-calendar-btn"
-                  >
-                    Ver calendario completo
-                    <ArrowRight className="ml-2" size={20} />
-                  </Button>
-                </Link>
-              </motion.div>
-            </FadeInWhenVisible>
-          </div>
-        </section>
-      )}
-
-      {/* CTA Final con Reveal Animation */}
-      <section className="py-40 relative" data-testid="cta-section">
-        <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+      {/* Services Section */}
+      <section className="py-32 bg-black" data-testid="services-section">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <FadeInWhenVisible>
-            <motion.h2 
-              className="text-5xl md:text-7xl font-bold mb-8 leading-tight"
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              ¿Listo para la
-              <br />
-              <span className="hero-text-green">grandeza?</span>
-            </motion.h2>
-            <motion.p 
-              className="text-xl md:text-2xl text-gray-400 mb-12 font-light"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              Únete al equipo que está redefiniendo el motorsport
-            </motion.p>
-            <Link to="/contacto">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
+            <div className="mb-16">
+              <div className="text-green-600 text-sm font-semibold mb-4">/ Lo que hacemos</div>
+              <h2 className="text-5xl md:text-6xl font-bold">
+                Todo lo que necesita<br/>un piloto <span className="hero-text-green">serio.</span>
+              </h2>
+            </div>
+          </FadeInWhenVisible>
+
+          <div className="space-y-6">
+            {services.map((service, index) => (
+              <FadeInWhenVisible key={index} delay={index * 0.1}>
+                <motion.div
+                  className="glass-card rounded-3xl p-8 md:p-10 hover:bg-white/10 transition-all duration-500"
+                  whileHover={{ x: 10 }}
+                >
+                  <div className="flex flex-col md:flex-row gap-6">
+                    <div className="text-5xl font-bold text-green-600/20">{service.number}</div>
+                    <div className="flex-1">
+                      <h3 className="text-2xl font-bold text-white mb-3">{service.title}</h3>
+                      <p className="text-gray-400 text-lg leading-relaxed">{service.description}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              </FadeInWhenVisible>
+            ))}
+          </div>
+
+          <FadeInWhenVisible delay={0.5}>
+            <div className="text-center mt-16">
+              <Link to="/servicios">
                 <Button 
                   size="lg"
-                  className="bg-green-600 hover:bg-green-500 text-white text-xl px-12 py-8 rounded-full transition-all duration-500 shadow-2xl hover:shadow-green-600/50"
-                  data-testid="cta-contact-btn"
+                  className="bg-transparent border-2 border-green-600 hover:bg-green-600 text-green-600 hover:text-white px-10 py-6 rounded-full text-lg transition-all duration-500"
                 >
-                  Contáctanos
-                  <ArrowRight className="ml-3" size={24} />
+                  Ver todos los servicios
+                  <ArrowRight className="ml-2" size={20} />
                 </Button>
-              </motion.div>
+              </Link>
+            </div>
+          </FadeInWhenVisible>
+        </div>
+      </section>
+
+      {/* About Quote */}
+      <section className="py-32 bg-gradient-mesh relative" data-testid="about-section">
+        <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
+          <FadeInWhenVisible>
+            <div className="glass-card rounded-3xl p-12 md:p-16">
+              <div className="text-green-600 text-sm font-semibold mb-8">/ Quiénes somos</div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-12 leading-tight">
+                El rendimiento no es una opción.<br/>Es nuestra única métrica.
+              </h2>
+              <blockquote className="border-l-4 border-green-600 pl-6 mb-8">
+                <p className="text-xl md:text-2xl text-gray-300 italic mb-4">
+                  "Llevamos años en el paddock y sabemos lo que separa a un piloto del resto: 
+                  trabajo, datos y el equipo correcto detrás."
+                </p>
+                <footer className="text-green-600 font-semibold">— Sergio Márquez, Director Técnico</footer>
+              </blockquote>
+              <p className="text-lg text-gray-400 leading-relaxed mb-6">
+                Desde 2018 formamos y competimos con pilotos de todas las edades. Nuestro método combina 
+                preparación física, análisis técnico y mentoría personalizada para extraer el máximo de cada 
+                piloto y cada kart.
+              </p>
+              <p className="text-green-600 font-semibold">
+                Resultados consistentes. Metodología probada. Pasión por el motor.
+              </p>
+            </div>
+          </FadeInWhenVisible>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-32 relative bg-black" data-testid="cta-section">
+        <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+          <FadeInWhenVisible>
+            <h2 className="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+              ¿Listo para el<br/>
+              <span className="hero-text-green">siguiente nivel?</span>
+            </h2>
+            <p className="text-xl md:text-2xl text-gray-400 mb-12 font-light">
+              Si quieres unirte al equipo o saber más, hablemos.
+            </p>
+            <Link to="/contacto">
+              <Button 
+                size="lg"
+                className="bg-green-600 hover:bg-green-500 text-white text-xl px-12 py-8 rounded-full transition-all duration-500 transform hover:scale-105 shadow-2xl hover:shadow-green-600/50"
+              >
+                Habla con nosotros
+                <ArrowRight className="ml-3" size={24} />
+              </Button>
             </Link>
           </FadeInWhenVisible>
         </div>
       </section>
     </div>
-  );
-};
-
-// Component reutilizable para secciones con imagen
-// Component reutilizable para secciones con imagen
-const FeatureSection = ({ image, title, highlight, description, linkText, linkTo, imageLeft }) => {
-  const ref = useRef(null);
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"]
-  });
-
-  const imageY = useTransform(scrollYProgress, [0, 1], [100, -100]);
-  const textY = useTransform(scrollYProgress, [0, 1], [50, -50]);
-
-  return (
-    <section ref={ref} className="py-32 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center ${!imageLeft ? 'lg:flex-row-reverse' : ''}`}>
-          <motion.div 
-            className={imageLeft ? 'order-1' : 'order-2 lg:order-1'}
-            style={{ y: imageY }}
-          >
-            <FadeInWhenVisible>
-              <motion.div 
-                className="relative rounded-3xl overflow-hidden shadow-2xl"
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.5 }}
-              >
-                {!imageLoaded && (
-                  <div className="absolute inset-0 bg-white/5 animate-pulse" />
-                )}
-                <img
-                  src={image}
-                  alt={title}
-                  className={`w-full h-[600px] object-cover transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
-                  onLoad={() => setImageLoaded(true)}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-              </motion.div>
-            </FadeInWhenVisible>
-          </motion.div>
-          
-          <motion.div 
-            className={imageLeft ? 'order-2' : 'order-1 lg:order-2'}
-            style={{ y: textY }}
-          >
-            <FadeInWhenVisible delay={0.2}>
-              <h2 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                {title}
-                <br />
-                <span className="hero-text-green">{highlight}</span>
-              </h2>
-              <p className="text-xl text-gray-400 mb-8 leading-relaxed">
-                {description}
-              </p>
-              <Link to={linkTo}>
-                <motion.div
-                  whileHover={{ x: 10 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Button 
-                    className="bg-transparent border-2 border-green-600 hover:bg-green-600 text-green-600 hover:text-white px-8 py-6 rounded-full text-lg transition-all duration-500"
-                  >
-                    {linkText}
-                    <ArrowRight className="ml-2" size={20} />
-                  </Button>
-                </motion.div>
-              </Link>
-            </FadeInWhenVisible>
-          </motion.div>
-        </div>
-      </div>
-    </section>
   );
 };
 
