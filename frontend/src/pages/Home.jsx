@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Play, ChevronDown } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
+import { StatSkeleton, CardSkeleton, ImageSkeleton } from '../components/Skeleton';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -28,6 +29,7 @@ const FadeInWhenVisible = ({ children, delay = 0 }) => {
 const Home = () => {
   const [achievements, setAchievements] = useState([]);
   const [upcomingRace, setUpcomingRace] = useState(null);
+  const [loading, setLoading] = useState(true);
   
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -49,6 +51,7 @@ const Home = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        setLoading(true);
         const [achievementsRes, racesRes] = await Promise.all([
           axios.get(`${API}/achievements`),
           axios.get(`${API}/races/upcoming`)
@@ -59,6 +62,8 @@ const Home = () => {
         }
       } catch (error) {
         console.error('Error fetching data:', error);
+      } finally {
+        setLoading(false);
       }
     };
     fetchData();
@@ -173,12 +178,21 @@ const Home = () => {
       <section className="py-32 relative bg-black" data-testid="stats-section">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { number: '15+', label: 'Años de experiencia' },
-              { number: '50+', label: 'Trofeos ganados' },
-              { number: '100+', label: 'Pilotos entrenados' },
-              { number: '25+', label: 'Carreras al año' }
-            ].map((stat, index) => (
+            {loading ? (
+              // Skeleton loaders para stats
+              <>
+                <StatSkeleton />
+                <StatSkeleton />
+                <StatSkeleton />
+                <StatSkeleton />
+              </>
+            ) : (
+              [
+                { number: '15+', label: 'Años de experiencia' },
+                { number: '50+', label: 'Trofeos ganados' },
+                { number: '100+', label: 'Pilotos entrenados' },
+                { number: '25+', label: 'Carreras al año' }
+              ].map((stat, index) => (
               <FadeInWhenVisible key={index} delay={index * 0.1}>
                 <motion.div 
                   className="text-center glass-card rounded-3xl p-8"
@@ -198,7 +212,8 @@ const Home = () => {
                   <div className="text-gray-400 text-sm md:text-base">{stat.label}</div>
                 </motion.div>
               </FadeInWhenVisible>
-            ))}
+            ))
+            )}
           </div>
         </div>
       </section>
