@@ -17,13 +17,13 @@ const About = () => {
         </div>
       </section>
 
-      {/* Historia - Gran Imagen */}
+      {/* Historia - Gran Imagen del equipo */}
       <section className="pb-32" data-testid="history-section">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="rounded-3xl overflow-hidden mb-16 shadow-2xl">
             <img
-              src="https://images.unsplash.com/photo-1638820371262-862f2a0bde6b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwzfHxtb3RvcnNwb3J0JTIwcmFjaW5nfGVufDB8fHx8MTc3MTc2NDU0NHww&ixlib=rb-4.1.0&q=85"
-              alt="Team"
+              src="https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/shk6emfy_IMG_1367.heic"
+              alt="MQZ Competición - Setup del equipo"
               className="w-full h-[600px] object-cover"
             />
           </div>
@@ -116,16 +116,16 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                url: 'https://images.unsplash.com/photo-1728487899869-933ee5f2b325?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxrYXJ0aW5nJTIwcmFjaW5nfGVufDB8fHx8MTc3MTc2NDU0MHww&ixlib=rb-4.1.0&q=85',
-                title: 'Circuitos profesionales'
+                url: 'https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/wfhpq7pl_IMG_1370.heic',
+                title: 'Paddock profesional'
               },
               {
-                url: 'https://images.pexels.com/photos/7459696/pexels-photo-7459696.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+                url: 'https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/yrkmv566_IMG_1369.heic',
                 title: 'Taller especializado'
               },
               {
-                url: 'https://images.pexels.com/photos/7459690/pexels-photo-7459690.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
-                title: 'Centro de entrenamiento'
+                url: 'https://customer-assets.emergentagent.com/job_vigorous-vaughan-2/artifacts/ycfqen4d_IMG_1371.heic',
+                title: 'Logística completa'
               }
             ].map((facility, index) => (
               <div 
