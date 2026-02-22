@@ -44,7 +44,7 @@ const About = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12 animate-slide-in-up">
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-shadow-racing">
-              Sobre <span className="text-red-600">Nosotros</span>
+              Sobre <span className="text-green-600">Nosotros</span>
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               Más que un equipo de competición, somos una familia dedicada a la excelencia en el motorsport
@@ -94,10 +94,10 @@ const About = () => {
         <div className="absolute inset-0 bg-racing-pattern opacity-5"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <Card className="bg-gradient-to-br from-red-900/30 to-gray-800 border-red-600/50 racing-card">
+            <Card className="bg-gradient-to-br from-red-900/30 to-gray-800 border-green-600/50 racing-card">
               <CardHeader>
                 <CardTitle className="text-3xl text-white flex items-center">
-                  <Target className="mr-3 text-red-600" size={32} />
+                  <Target className="mr-3 text-green-600" size={32} />
                   Nuestra Misión
                 </CardTitle>
               </CardHeader>
@@ -113,10 +113,10 @@ const About = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-gray-800 to-red-900/30 border-red-600/50 racing-card">
+            <Card className="bg-gradient-to-br from-gray-800 to-red-900/30 border-green-600/50 racing-card">
               <CardHeader>
                 <CardTitle className="text-3xl text-white flex items-center">
-                  <Award className="mr-3 text-red-600" size={32} />
+                  <Award className="mr-3 text-green-600" size={32} />
                   Nuestra Visión
                 </CardTitle>
               </CardHeader>
@@ -149,11 +149,11 @@ const About = () => {
             {values.map((value, index) => (
               <Card 
                 key={index}
-                className="bg-gray-800 border-gray-700 racing-card hover:border-red-600"
+                className="bg-gray-800 border-gray-700 racing-card hover:border-green-600"
                 data-testid={`value-card-${index}`}
               >
                 <CardHeader>
-                  <div className="w-14 h-14 bg-red-600 rounded-lg flex items-center justify-center mb-4">
+                  <div className="w-14 h-14 bg-green-600 rounded-lg flex items-center justify-center mb-4">
                     <value.icon className="text-white" size={28} />
                   </div>
                   <CardTitle className="text-white text-xl">{value.title}</CardTitle>
@@ -172,7 +172,7 @@ const About = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-4xl font-bold text-white mb-6">Alianza Estratégica</h2>
-            <p className="text-xl text-red-100 mb-8 max-w-3xl mx-auto">
+            <p className="text-xl text-green-100 mb-8 max-w-3xl mx-auto">
               Contamos con una alianza estratégica con <span className="font-bold">AST Competition</span> para 
               ofrecer oportunidades de competición en automovilismo, extendiendo las posibilidades de nuestros 
               pilotos hacia categorías superiores del motorsport.

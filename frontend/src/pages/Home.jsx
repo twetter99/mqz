@@ -85,14 +85,14 @@ const Home = () => {
           <div className="animate-slide-in-up">
             <h1 className="text-5xl md:text-7xl font-bold mb-6 text-shadow-racing">
               <span className="text-white">MQZ </span>
-              <span className="text-red-600">Competición</span>
+              <span className="text-green-600">Competición</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
               Equipo Profesional de Motorsport | Excelencia en Competición y Formación de Pilotos
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link to="/servicios">
-                <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white text-lg px-8 py-6" data-testid="hero-services-btn">
+                <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-6" data-testid="hero-services-btn">
                   Nuestros Servicios
                   <ArrowRight className="ml-2" size={20} />
                 </Button>
@@ -124,7 +124,7 @@ const Home = () => {
               >
                 <stat.icon className="mx-auto mb-4 text-white" size={40} />
                 <div className="text-4xl md:text-5xl font-bold text-white mb-2">{stat.number}</div>
-                <div className="text-red-100 font-medium">{stat.label}</div>
+                <div className="text-green-100 font-medium">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -145,11 +145,11 @@ const Home = () => {
             {features.map((feature, index) => (
               <Card 
                 key={index} 
-                className="bg-gray-800 border-gray-700 racing-card hover:border-red-600 transition-all"
+                className="bg-gray-800 border-gray-700 racing-card hover:border-green-600 transition-all"
                 data-testid={`feature-card-${index}`}
               >
                 <CardHeader>
-                  <div className="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mb-4">
                     <feature.icon className="text-white" size={24} />
                   </div>
                   <CardTitle className="text-white">{feature.title}</CardTitle>
@@ -171,11 +171,11 @@ const Home = () => {
             <div className="bg-gradient-to-r from-red-600 to-red-800 rounded-2xl p-8 md:p-12 shadow-2xl">
               <div className="flex flex-col md:flex-row items-center justify-between">
                 <div className="mb-6 md:mb-0">
-                  <div className="inline-block bg-white text-red-600 px-4 py-2 rounded-full text-sm font-bold mb-4">
+                  <div className="inline-block bg-white text-green-600 px-4 py-2 rounded-full text-sm font-bold mb-4">
                     PRÓXIMA CARRERA
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">{upcomingRace.event_name}</h2>
-                  <p className="text-red-100 text-lg mb-4">
+                  <p className="text-green-100 text-lg mb-4">
                     {upcomingRace.circuit} | {upcomingRace.location}
                   </p>
                   <p className="text-white font-semibold">
@@ -187,7 +187,7 @@ const Home = () => {
                   </p>
                 </div>
                 <Link to="/proximas-carreras">
-                  <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-red-600" data-testid="view-calendar-btn">
+                  <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-600" data-testid="view-calendar-btn">
                     Ver Calendario Completo
                     <ArrowRight className="ml-2" size={20} />
                   </Button>
@@ -213,20 +213,20 @@ const Home = () => {
               {achievements.map((achievement, index) => (
                 <Card 
                   key={achievement.id} 
-                  className="bg-gray-800 border-gray-700 racing-card hover:border-red-600"
+                  className="bg-gray-800 border-gray-700 racing-card hover:border-green-600"
                   data-testid={`achievement-card-${index}`}
                 >
                   <CardHeader>
                     <div className="flex items-center justify-between mb-4">
-                      <Trophy className="text-red-600" size={32} />
-                      <span className="text-3xl font-bold text-red-600">{achievement.position}</span>
+                      <Trophy className="text-green-600" size={32} />
+                      <span className="text-3xl font-bold text-green-600">{achievement.position}</span>
                     </div>
                     <CardTitle className="text-white text-xl">{achievement.title}</CardTitle>
                     <CardDescription className="text-gray-400">{achievement.year} | {achievement.category}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <p className="text-gray-400 mb-2">{achievement.description}</p>
-                    <p className="text-red-500 font-semibold">{achievement.pilot_name}</p>
+                    <p className="text-green-500 font-semibold">{achievement.pilot_name}</p>
                   </CardContent>
                 </Card>
               ))}
@@ -235,7 +235,7 @@ const Home = () => {
 
           <div className="text-center mt-12">
             <Link to="/palmares">
-              <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white" data-testid="view-all-achievements-btn">
+              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white" data-testid="view-all-achievements-btn">
                 Ver Todos los Logros
                 <ArrowRight className="ml-2" size={20} />
               </Button>
@@ -250,18 +250,18 @@ const Home = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
             ¿Listo para impulsar tu carrera en el motorsport?
           </h2>
-          <p className="text-xl text-red-100 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-green-100 mb-8 max-w-2xl mx-auto">
             Únete al equipo profesional que está formando a los campeones del futuro
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/contacto">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-red-600 text-lg px-8 py-6" data-testid="cta-contact-btn">
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-600 text-lg px-8 py-6" data-testid="cta-contact-btn">
                 Contacta con Nosotros
                 <ArrowRight className="ml-2" size={20} />
               </Button>
             </Link>
             <Link to="/servicios">
-              <Button size="lg" className="bg-white text-red-600 hover:bg-gray-100 text-lg px-8 py-6" data-testid="cta-services-btn">
+              <Button size="lg" className="bg-white text-green-600 hover:bg-gray-100 text-lg px-8 py-6" data-testid="cta-services-btn">
                 Ver Servicios
               </Button>
             </Link>

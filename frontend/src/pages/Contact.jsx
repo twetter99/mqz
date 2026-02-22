@@ -56,9 +56,9 @@ const Contact = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-red-900/20 to-transparent"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12 animate-slide-in-up">
-            <Mail className="mx-auto mb-6 text-red-600 animate-pulse-slow" size={64} />
+            <Mail className="mx-auto mb-6 text-green-600 animate-pulse-slow" size={64} />
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-shadow-racing">
-              <span className="text-red-600">Contacto</span>
+              <span className="text-green-600">Contacto</span>
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               ¿Tienes alguna pregunta? Estamos aquí para ayudarte
@@ -76,7 +76,7 @@ const Contact = () => {
               <Card className="bg-gray-800 border-gray-700 racing-card">
                 <CardHeader>
                   <CardTitle className="text-white flex items-center">
-                    <MapPin className="mr-2 text-red-600" size={24} />
+                    <MapPin className="mr-2 text-green-600" size={24} />
                     Ubicación
                   </CardTitle>
                 </CardHeader>
@@ -91,7 +91,7 @@ const Contact = () => {
               <Card className="bg-gray-800 border-gray-700 racing-card">
                 <CardHeader>
                   <CardTitle className="text-white flex items-center">
-                    <Phone className="mr-2 text-red-600" size={24} />
+                    <Phone className="mr-2 text-green-600" size={24} />
                     Teléfono
                   </CardTitle>
                 </CardHeader>
@@ -106,7 +106,7 @@ const Contact = () => {
               <Card className="bg-gray-800 border-gray-700 racing-card">
                 <CardHeader>
                   <CardTitle className="text-white flex items-center">
-                    <Mail className="mr-2 text-red-600" size={24} />
+                    <Mail className="mr-2 text-green-600" size={24} />
                     Email
                   </CardTitle>
                 </CardHeader>
@@ -118,10 +118,10 @@ const Contact = () => {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-racing border-red-600">
+              <Card className="bg-gradient-racing border-green-600">
                 <CardContent className="pt-6">
                   <h3 className="font-bold text-white mb-2">Horario de Atención</h3>
-                  <div className="space-y-1 text-red-100 text-sm">
+                  <div className="space-y-1 text-green-100 text-sm">
                     <p>Lunes - Viernes: 9:00 - 18:00</p>
                     <p>Sábados: 10:00 - 14:00</p>
                     <p>Domingos: Cerrado</p>
@@ -159,7 +159,7 @@ const Contact = () => {
                           required
                           value={formData.name}
                           onChange={handleChange}
-                          className="bg-gray-900 border-gray-700 text-white focus:border-red-600"
+                          className="bg-gray-900 border-gray-700 text-white focus:border-green-600"
                           placeholder="Tu nombre"
                           data-testid="name-input"
                         />
@@ -174,7 +174,7 @@ const Contact = () => {
                           required
                           value={formData.email}
                           onChange={handleChange}
-                          className="bg-gray-900 border-gray-700 text-white focus:border-red-600"
+                          className="bg-gray-900 border-gray-700 text-white focus:border-green-600"
                           placeholder="tu@email.com"
                           data-testid="email-input"
                         />
@@ -188,7 +188,7 @@ const Contact = () => {
                           type="tel"
                           value={formData.phone}
                           onChange={handleChange}
-                          className="bg-gray-900 border-gray-700 text-white focus:border-red-600"
+                          className="bg-gray-900 border-gray-700 text-white focus:border-green-600"
                           placeholder="+34 XXX XXX XXX"
                           data-testid="phone-input"
                         />
@@ -202,7 +202,7 @@ const Contact = () => {
                           required
                           value={formData.message}
                           onChange={handleChange}
-                          className="bg-gray-900 border-gray-700 text-white focus:border-red-600 min-h-[150px]"
+                          className="bg-gray-900 border-gray-700 text-white focus:border-green-600 min-h-[150px]"
                           placeholder="Cuéntanos en qué podemos ayudarte..."
                           data-testid="message-input"
                         />
@@ -211,7 +211,7 @@ const Contact = () => {
                       <Button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-red-600 hover:bg-red-700 text-white text-lg py-6"
+                        className="w-full bg-green-600 hover:bg-green-700 text-white text-lg py-6"
                         data-testid="submit-btn"
                       >
                         {loading ? (

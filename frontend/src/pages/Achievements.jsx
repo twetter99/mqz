@@ -31,14 +31,14 @@ const Achievements = () => {
     if (position === '1º') return 'bg-yellow-600';
     if (position === '2º') return 'bg-gray-400';
     if (position === '3º') return 'bg-orange-700';
-    return 'bg-red-600';
+    return 'bg-green-600';
   };
 
   const getPositionIcon = (position) => {
     if (position === '1º') return <Trophy className="text-yellow-400" size={32} />;
     if (position === '2º') return <Medal className="text-gray-400" size={32} />;
     if (position === '3º') return <Medal className="text-orange-400" size={32} />;
-    return <Award className="text-red-400" size={32} />;
+    return <Award className="text-green-400" size={32} />;
   };
 
   const filteredAchievements = filter === 'all' 
@@ -108,7 +108,7 @@ const Achievements = () => {
               >
                 <stat.icon className="mx-auto mb-4 text-white" size={40} />
                 <div className="text-5xl font-bold text-white mb-2">{stat.value}</div>
-                <div className="text-red-100 font-medium">{stat.label}</div>
+                <div className="text-green-100 font-medium">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -126,7 +126,7 @@ const Achievements = () => {
                 onClick={() => setFilter(category)}
                 className={`px-4 py-2 rounded-lg font-medium transition-all ${
                   filter === category
-                    ? 'bg-red-600 text-white'
+                    ? 'bg-green-600 text-white'
                     : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'
                 }`}
                 data-testid={`filter-${category}`}
@@ -149,7 +149,7 @@ const Achievements = () => {
               {Object.keys(achievementsByYear).sort((a, b) => b - a).map((year, yearIndex) => (
                 <div key={year} className="animate-slide-in-up" style={{ animationDelay: `${yearIndex * 0.1}s` }}>
                   <div className="flex items-center mb-8">
-                    <div className="text-4xl font-bold text-red-600 mr-4">{year}</div>
+                    <div className="text-4xl font-bold text-green-600 mr-4">{year}</div>
                     <div className="flex-1 h-1 bg-gradient-to-r from-red-600 to-transparent"></div>
                   </div>
 
@@ -169,7 +169,7 @@ const Achievements = () => {
                           </div>
                           <CardTitle className="text-white text-xl">{achievement.title}</CardTitle>
                           <CardDescription className="text-gray-400">
-                            <Badge variant="outline" className="border-red-600 text-red-500 mt-2">
+                            <Badge variant="outline" className="border-green-600 text-green-500 mt-2">
                               {achievement.category}
                             </Badge>
                           </CardDescription>
@@ -177,7 +177,7 @@ const Achievements = () => {
                         <CardContent className="space-y-3">
                           <p className="text-gray-300">{achievement.description}</p>
                           <div className="pt-3 border-t border-gray-700">
-                            <p className="text-red-500 font-semibold flex items-center">
+                            <p className="text-green-500 font-semibold flex items-center">
                               <Star className="mr-2" size={16} />
                               {achievement.pilot_name}
                             </p>

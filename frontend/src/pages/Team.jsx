@@ -27,7 +27,7 @@ const Team = () => {
   }, []);
 
   const getRoleColor = (role) => {
-    if (role.includes('Director')) return 'bg-red-600';
+    if (role.includes('Director')) return 'bg-green-600';
     if (role.includes('Piloto')) return 'bg-blue-600';
     if (role.includes('Entrenador')) return 'bg-green-600';
     if (role.includes('Mecánico')) return 'bg-yellow-600';
@@ -46,9 +46,9 @@ const Team = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-red-900/20 to-transparent"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12 animate-slide-in-up">
-            <Users className="mx-auto mb-6 text-red-600 animate-pulse-slow" size={64} />
+            <Users className="mx-auto mb-6 text-green-600 animate-pulse-slow" size={64} />
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-shadow-racing">
-              Nuestro <span className="text-red-600">Equipo</span>
+              Nuestro <span className="text-green-600">Equipo</span>
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               Profesionales apasionados dedicados a la excelencia en el motorsport
@@ -63,17 +63,17 @@ const Team = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div>
               <div className="text-5xl font-bold text-white mb-2">{team.length}</div>
-              <div className="text-red-100">Miembros del Equipo</div>
+              <div className="text-green-100">Miembros del Equipo</div>
             </div>
             <div>
               <div className="text-5xl font-bold text-white mb-2">
                 {team.reduce((sum, member) => sum + member.achievements_count, 0)}
               </div>
-              <div className="text-red-100">Logros Colectivos</div>
+              <div className="text-green-100">Logros Colectivos</div>
             </div>
             <div>
               <div className="text-5xl font-bold text-white mb-2">15+</div>
-              <div className="text-red-100">Años de Experiencia</div>
+              <div className="text-green-100">Años de Experiencia</div>
             </div>
           </div>
         </div>
@@ -96,13 +96,13 @@ const Team = () => {
               {team.map((member, index) => (
                 <Card 
                   key={member.id}
-                  className="bg-gray-800 border-gray-700 racing-card hover:border-red-600 h-full flex flex-col"
+                  className="bg-gray-800 border-gray-700 racing-card hover:border-green-600 h-full flex flex-col"
                   data-testid={`team-member-${index}`}
                 >
                   <CardHeader className="text-center">
-                    <Avatar className="w-24 h-24 mx-auto mb-4 border-4 border-red-600">
+                    <Avatar className="w-24 h-24 mx-auto mb-4 border-4 border-green-600">
                       <AvatarImage src={member.photo_url || `https://images.pexels.com/photos/11661514/pexels-photo-11661514.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940`} />
-                      <AvatarFallback className="bg-red-600 text-white text-2xl font-bold">
+                      <AvatarFallback className="bg-green-600 text-white text-2xl font-bold">
                         {getInitials(member.name)}
                       </AvatarFallback>
                     </Avatar>
@@ -126,7 +126,7 @@ const Team = () => {
                     {member.specialties && member.specialties.length > 0 && (
                       <div className="space-y-2">
                         <h4 className="text-sm font-semibold text-gray-400 flex items-center">
-                          <Star className="mr-2 text-red-600" size={16} />
+                          <Star className="mr-2 text-green-600" size={16} />
                           Especialidades:
                         </h4>
                         <div className="flex flex-wrap gap-2">
@@ -142,17 +142,17 @@ const Team = () => {
                     {member.social_links && (
                       <div className="flex justify-center space-x-3 mt-4 pt-4 border-t border-gray-700">
                         {member.social_links.linkedin && (
-                          <a href={member.social_links.linkedin} className="text-gray-400 hover:text-red-600 transition-colors">
+                          <a href={member.social_links.linkedin} className="text-gray-400 hover:text-green-600 transition-colors">
                             <Linkedin size={20} />
                           </a>
                         )}
                         {member.social_links.instagram && (
-                          <a href={member.social_links.instagram} className="text-gray-400 hover:text-red-600 transition-colors">
+                          <a href={member.social_links.instagram} className="text-gray-400 hover:text-green-600 transition-colors">
                             <Instagram size={20} />
                           </a>
                         )}
                         {member.social_links.twitter && (
-                          <a href={member.social_links.twitter} className="text-gray-400 hover:text-red-600 transition-colors">
+                          <a href={member.social_links.twitter} className="text-gray-400 hover:text-green-600 transition-colors">
                             <Twitter size={20} />
                           </a>
                         )}
@@ -205,12 +205,12 @@ const Team = () => {
           <h2 className="text-4xl font-bold text-white mb-6">
             ¿Quieres formar parte del equipo?
           </h2>
-          <p className="text-xl text-red-100 mb-8">
+          <p className="text-xl text-green-100 mb-8">
             Si compartes nuestra pasión por el motorsport y buscas un equipo profesional 
             que te ayude a alcanzar tus metas, contáctanos
           </p>
           <a href="/contacto">
-            <button className="bg-white text-red-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105" data-testid="join-contact-btn">
+            <button className="bg-white text-green-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105" data-testid="join-contact-btn">
               Contacta con Nosotros
             </button>
           </a>

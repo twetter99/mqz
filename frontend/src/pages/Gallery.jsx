@@ -74,9 +74,9 @@ const Gallery = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-red-900/20 to-transparent"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12 animate-slide-in-up">
-            <Camera className="mx-auto mb-6 text-red-600 animate-pulse-slow" size={64} />
+            <Camera className="mx-auto mb-6 text-green-600 animate-pulse-slow" size={64} />
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-shadow-racing">
-              <span className="text-red-600">Galería</span>
+              <span className="text-green-600">Galería</span>
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               Momentos inolvidables de nuestras competiciones y entrenamientos
@@ -104,7 +104,7 @@ const Gallery = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                   <div>
                     <h3 className="text-white font-bold text-lg mb-1">{image.title}</h3>
-                    <p className="text-red-400 text-sm">{image.category}</p>
+                    <p className="text-green-400 text-sm">{image.category}</p>
                   </div>
                 </div>
               </div>
@@ -121,7 +121,7 @@ const Gallery = () => {
           data-testid="lightbox-modal"
         >
           <button
-            className="absolute top-4 right-4 text-white hover:text-red-600 transition-colors"
+            className="absolute top-4 right-4 text-white hover:text-green-600 transition-colors"
             onClick={() => setSelectedImage(null)}
             data-testid="close-lightbox-btn"
           >
@@ -136,7 +136,7 @@ const Gallery = () => {
             />
             <div className="text-center mt-6">
               <h3 className="text-2xl font-bold text-white mb-2">{selectedImage.title}</h3>
-              <p className="text-red-400">{selectedImage.category}</p>
+              <p className="text-green-400">{selectedImage.category}</p>
             </div>
           </div>
         </div>
@@ -149,17 +149,17 @@ const Gallery = () => {
           <h2 className="text-4xl font-bold text-white mb-6">
             Síguenos en Redes Sociales
           </h2>
-          <p className="text-xl text-red-100 mb-8">
+          <p className="text-xl text-green-100 mb-8">
             Mantente al día con todas nuestras competiciones, entrenamientos y momentos especiales
           </p>
           <div className="flex justify-center space-x-4">
-            <a href="#" className="bg-white text-red-600 hover:bg-gray-100 px-6 py-3 rounded-lg font-bold transition-all">
+            <a href="#" className="bg-white text-green-600 hover:bg-gray-100 px-6 py-3 rounded-lg font-bold transition-all">
               Instagram
             </a>
-            <a href="#" className="bg-white text-red-600 hover:bg-gray-100 px-6 py-3 rounded-lg font-bold transition-all">
+            <a href="#" className="bg-white text-green-600 hover:bg-gray-100 px-6 py-3 rounded-lg font-bold transition-all">
               Facebook
             </a>
-            <a href="#" className="bg-white text-red-600 hover:bg-gray-100 px-6 py-3 rounded-lg font-bold transition-all">
+            <a href="#" className="bg-white text-green-600 hover:bg-gray-100 px-6 py-3 rounded-lg font-bold transition-all">
               YouTube
             </a>
           </div>

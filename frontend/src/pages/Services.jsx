@@ -42,7 +42,7 @@ const Services = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12 animate-slide-in-up">
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-shadow-racing">
-              Nuestros <span className="text-red-600">Servicios</span>
+              Nuestros <span className="text-green-600">Servicios</span>
             </h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               Programas integrales diseñados para llevar tu rendimiento al máximo nivel
@@ -63,11 +63,11 @@ const Services = () => {
                 return (
                   <Card 
                     key={service.id}
-                    className="bg-gray-800 border-gray-700 racing-card hover:border-red-600 h-full"
+                    className="bg-gray-800 border-gray-700 racing-card hover:border-green-600 h-full"
                     data-testid={`service-card-${index}`}
                   >
                     <CardHeader>
-                      <div className="w-14 h-14 bg-red-600 rounded-lg flex items-center justify-center mb-4">
+                      <div className="w-14 h-14 bg-green-600 rounded-lg flex items-center justify-center mb-4">
                         <IconComponent className="text-white" size={28} />
                       </div>
                       <CardTitle className="text-white text-2xl">{service.title}</CardTitle>
@@ -77,10 +77,10 @@ const Services = () => {
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-3">
-                        <h4 className="font-semibold text-red-500 mb-3">Incluye:</h4>
+                        <h4 className="font-semibold text-green-500 mb-3">Incluye:</h4>
                         {service.features.map((feature, idx) => (
                           <div key={idx} className="flex items-start space-x-2">
-                            <CheckCircle className="text-red-600 flex-shrink-0 mt-0.5" size={18} />
+                            <CheckCircle className="text-green-600 flex-shrink-0 mt-0.5" size={18} />
                             <span className="text-gray-300 text-sm">{feature}</span>
                           </div>
                         ))}
@@ -107,7 +107,7 @@ const Services = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="text-center p-6 bg-gray-800 rounded-lg racing-card border border-gray-700">
-              <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+              <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
                 1
               </div>
               <h3 className="text-xl font-bold text-white mb-2">Evaluación</h3>
@@ -117,7 +117,7 @@ const Services = () => {
             </div>
 
             <div className="text-center p-6 bg-gray-800 rounded-lg racing-card border border-gray-700">
-              <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+              <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
                 2
               </div>
               <h3 className="text-xl font-bold text-white mb-2">Planificación</h3>
@@ -127,7 +127,7 @@ const Services = () => {
             </div>
 
             <div className="text-center p-6 bg-gray-800 rounded-lg racing-card border border-gray-700">
-              <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+              <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
                 3
               </div>
               <h3 className="text-xl font-bold text-white mb-2">Ejecución</h3>
@@ -137,7 +137,7 @@ const Services = () => {
             </div>
 
             <div className="text-center p-6 bg-gray-800 rounded-lg racing-card border border-gray-700">
-              <div className="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
+              <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl">
                 4
               </div>
               <h3 className="text-xl font-bold text-white mb-2">Optimización</h3>
@@ -160,7 +160,7 @@ const Services = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="bg-gradient-to-b from-gray-800 to-gray-900 border-gray-700 racing-card hover:border-red-600">
+            <Card className="bg-gradient-to-b from-gray-800 to-gray-900 border-gray-700 racing-card hover:border-green-600">
               <CardHeader>
                 <Badge className="w-fit bg-green-600 mb-4">Iniciación</Badge>
                 <CardTitle className="text-white text-2xl">Nivel Básico</CardTitle>
@@ -174,7 +174,7 @@ const Services = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-b from-gray-800 to-gray-900 border-gray-700 racing-card hover:border-red-600 transform md:scale-105">
+            <Card className="bg-gradient-to-b from-gray-800 to-gray-900 border-gray-700 racing-card hover:border-green-600 transform md:scale-105">
               <CardHeader>
                 <Badge className="w-fit bg-yellow-600 mb-4">Intermedio</Badge>
                 <CardTitle className="text-white text-2xl">Nivel Competición</CardTitle>
@@ -188,9 +188,9 @@ const Services = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-b from-gray-800 to-gray-900 border-gray-700 racing-card hover:border-red-600">
+            <Card className="bg-gradient-to-b from-gray-800 to-gray-900 border-gray-700 racing-card hover:border-green-600">
               <CardHeader>
-                <Badge className="w-fit bg-red-600 mb-4">Profesional</Badge>
+                <Badge className="w-fit bg-green-600 mb-4">Profesional</Badge>
                 <CardTitle className="text-white text-2xl">Nivel Elite</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-gray-300">
@@ -211,11 +211,11 @@ const Services = () => {
           <h2 className="text-4xl font-bold text-white mb-6">
             ¿Quieres formar parte de MQZ Competición?
           </h2>
-          <p className="text-xl text-red-100 mb-8">
+          <p className="text-xl text-green-100 mb-8">
             Contáctanos para obtener más información sobre nuestros programas y cómo podemos ayudarte a alcanzar tus objetivos
           </p>
           <a href="/contacto">
-            <button className="bg-white text-red-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105" data-testid="cta-contact-btn">
+            <button className="bg-white text-green-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105" data-testid="cta-contact-btn">
               Solicitar Información
             </button>
           </a>
