@@ -414,13 +414,13 @@ async def seed_database():
         }
     ]
     
-    # Datos de ejemplo - Team Members
+    # Datos de ejemplo - Team Members (7 miembros reales)
     team_data = [
         {
             "id": str(uuid.uuid4()),
             "name": "Vicente Márquez",
-            "role": "Director de Equipo y Piloto",
-            "bio": "Director y fundador de MQZ Competición. Piloto profesional con más de 15 años de experiencia en competiciones nacionales e internacionales.",
+            "role": "Team Principal, Coach y Piloto",
+            "bio": "Fundador de MQZ Competición. Team Principal y piloto profesional con más de 15 años de experiencia en competiciones nacionales e internacionales.",
             "achievements_count": 12,
             "specialties": ["Liderazgo", "Estrategia de Carrera", "Coaching"],
             "order": 1
@@ -428,38 +428,56 @@ async def seed_database():
         {
             "id": str(uuid.uuid4()),
             "name": "Adrián Schimpf",
-            "role": "Piloto y Entrenador",
+            "role": "Piloto, Mecánico y Coach",
             "bio": "Piloto profesional y entrenador técnico. Especializado en preparación de pilotos jóvenes y optimización de rendimiento.",
             "achievements_count": 8,
-            "specialties": ["Técnica de Pilotaje", "Análisis de Datos", "Coaching"],
+            "specialties": ["Técnica de Pilotaje", "Mecánica", "Coaching"],
             "order": 2
         },
         {
             "id": str(uuid.uuid4()),
             "name": "Alejandro Schimpf",
-            "role": "Piloto y Mecánico",
+            "role": "Piloto, Mecánico y Coach",
             "bio": "Piloto profesional con amplia experiencia en mecánica de competición. Especialista en setup y optimización de karts.",
             "achievements_count": 6,
-            "specialties": ["Setup", "Mecánica", "Telemetría"],
+            "specialties": ["Setup", "Mecánica", "Coaching"],
             "order": 3
         },
         {
             "id": str(uuid.uuid4()),
-            "name": "Álvaro González",
-            "role": "Preparador Físico y Nutricionista",
-            "bio": "Primer departamento de preparación física y nutrición en karting de competición en España. Programas personalizados para máximo rendimiento.",
+            "name": "Vicente Márquez (Senior)",
+            "role": "Responsable de Mecánicos y Logística",
+            "bio": "Responsable de mecánica y logística del equipo. Más de 20 años de experiencia en competición garantizando el funcionamiento perfecto.",
             "achievements_count": 0,
-            "specialties": ["Preparación Física", "Nutrición Deportiva", "Recuperación"],
+            "specialties": ["Mecánica", "Logística", "Gestión de Equipo"],
             "order": 4
         },
         {
             "id": str(uuid.uuid4()),
-            "name": "Vicente Márquez Senior",
-            "role": "Jefe de Mecánicos",
-            "bio": "Responsable de mecánica y logística del equipo. Más de 20 años de experiencia en competición.",
+            "name": "María Márquez",
+            "role": "Responsable de Admón. y Seguimiento de Pilotos",
+            "bio": "Gestiona la administración del equipo y el seguimiento personalizado de cada piloto, asegurando que todo funcione perfectamente.",
             "achievements_count": 0,
-            "specialties": ["Mecánica", "Logística", "Gestión de Equipo"],
+            "specialties": ["Administración", "Seguimiento", "Coordinación"],
             "order": 5
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "name": "Antonio Prados",
+            "role": "Piloto, Mecánico y Coach",
+            "bio": "Piloto profesional con experiencia tanto en pista como en mecánica. Aporta conocimiento técnico y coaching de alto nivel.",
+            "achievements_count": 5,
+            "specialties": ["Pilotaje", "Mecánica", "Coaching"],
+            "order": 6
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "name": "Álvaro González",
+            "role": "Responsable del Departamento de Preparación Física y Nutrición",
+            "bio": "Líder del primer departamento de preparación física y nutrición en karting de competición en España. Programas personalizados para máximo rendimiento.",
+            "achievements_count": 0,
+            "specialties": ["Preparación Física", "Nutrición Deportiva", "Recuperación"],
+            "order": 7
         }
     ]
     
