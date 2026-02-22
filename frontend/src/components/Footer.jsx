@@ -15,7 +15,7 @@ const Footer = () => {
               className="h-12 w-auto mb-4"
             />
             <p className="text-sm text-gray-400 mb-4">
-              Equipo profesional de motorsport dedicado a la excelencia en competición y formación de pilotos.
+              Karting de alta competición desde 2018. Meco, Madrid.
             </p>
             <div className="flex space-x-4">
               <a href="#" className="hover:text-green-600 transition-colors">
@@ -37,11 +37,11 @@ const Footer = () => {
           <div>
             <h3 className="text-white font-semibold mb-4">Enlaces Rápidos</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/sobre-nosotros" className="hover:text-green-600 transition-colors">Sobre Nosotros</Link></li>
-              <li><Link to="/servicios" className="hover:text-green-600 transition-colors">Servicios</Link></li>
-              <li><Link to="/palmares" className="hover:text-green-600 transition-colors">Palmarés</Link></li>
               <li><Link to="/equipo" className="hover:text-green-600 transition-colors">Equipo</Link></li>
-              <li><Link to="/proximas-carreras" className="hover:text-green-600 transition-colors">Próximas Carreras</Link></li>
+              <li><Link to="/servicios" className="hover:text-green-600 transition-colors">Servicios</Link></li>
+              <li><Link to="/escuela" className="hover:text-green-600 transition-colors">Escuela</Link></li>
+              <li><Link to="/fisico" className="hover:text-green-600 transition-colors">Preparación física</Link></li>
+              <li><Link to="/venta" className="hover:text-green-600 transition-colors">Venta de material</Link></li>
             </ul>
           </div>
 
@@ -49,11 +49,11 @@ const Footer = () => {
           <div>
             <h3 className="text-white font-semibold mb-4">Servicios</h3>
             <ul className="space-y-2 text-sm">
-              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Entrenamiento</span></li>
-              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Preparación Física</span></li>
-              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Nutrición</span></li>
-              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Competición</span></li>
-              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Coaching</span></li>
+              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Preparación técnica</span></li>
+              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Ingeniería de datos</span></li>
+              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Mentoría</span></li>
+              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Logística</span></li>
+              <li><span className="hover:text-green-600 transition-colors cursor-pointer">Escuela</span></li>
             </ul>
           </div>
 
@@ -79,7 +79,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
-          <p>&copy; {new Date().getFullYear()} MQZ Competición. Todos los derechos reservados.</p>
+          <p>&copy; {new Date().getFullYear()} MQZ Competición · Todos los derechos reservados · 🏎 Meco, Madrid</p>
         </div>
       </div>
     </footer>
