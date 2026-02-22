@@ -1,12 +1,29 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Trophy, Medal, Award, Star, Filter } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import { motion, useInView } from 'framer-motion';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
+
+// Animation wrapper
+const FadeInWhenVisible = ({ children, delay = 0 }) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+      transition={{ duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
 const Achievements = () => {
   const [achievements, setAchievements] = useState([]);
@@ -46,6 +63,7 @@ const Achievements = () => {
     : achievements.filter(a => a.category === filter);
 
   const categories = ['all', ...new Set(achievements.map(a => a.category))];
+  
   const achievementsByYear = {};
   filteredAchievements.forEach(achievement => {
     if (!achievementsByYear[achievement.year]) {
@@ -78,154 +96,174 @@ const Achievements = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
-      {/* Hero Section con animación especial */}
-      <section className="relative pt-32 pb-20 overflow-hidden" data-testid="achievements-hero">
-        <div className="absolute inset-0 bg-gradient-to-b from-yellow-900/20 via-red-900/20 to-transparent"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-12 animate-slide-in-up">
-            <Trophy className="mx-auto mb-6 text-yellow-500 animate-pulse-slow" size={64} />
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 text-shadow-racing">
+    <div className="min-h-screen bg-black text-white">
+      {/* Hero Section */}
+      <section className="relative pt-40 pb-20" data-testid="achievements-hero">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+          >
+            <motion.div
+              animate={{ 
+                rotate: [0, 5, -5, 0],
+                scale: [1, 1.1, 1]
+              }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <Trophy className="mx-auto mb-6 text-yellow-500" size={64} />
+            </motion.div>
+            <h1 className="hero-text mb-8">
               Nuestro <span className="text-yellow-500">Palmarés</span>
             </h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Años de dedicación, esfuerzo y pasión reflejados en cada trofeo conquistado
+            <p className="text-2xl md:text-3xl text-gray-400 max-w-3xl mx-auto font-light">
+              Años de dedicación reflejados en cada trofeo
             </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-gradient-racing relative" data-testid="stats-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Stats Grid con animaciones */}
+      <section className="py-16 bg-gradient-mesh" data-testid="stats-section">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
-              <div 
-                key={index}
-                className="text-center animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-                data-testid={`stat-${index}`}
-              >
-                <stat.icon className="mx-auto mb-4 text-white" size={40} />
-                <div className="text-5xl font-bold text-white mb-2">{stat.value}</div>
-                <div className="text-green-100 font-medium">{stat.label}</div>
-              </div>
+              <FadeInWhenVisible key={index} delay={index * 0.1}>
+                <motion.div 
+                  className="text-center glass-card rounded-3xl p-8"
+                  whileHover={{ scale: 1.05, y: -5 }}
+                  transition={{ duration: 0.3 }}
+                  data-testid={`stat-${index}`}
+                >
+                  <stat.icon className="mx-auto mb-4 text-yellow-500" size={40} />
+                  <motion.div 
+                    className="text-5xl font-bold text-white mb-2"
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ 
+                      type: "spring",
+                      stiffness: 100,
+                      delay: index * 0.1 
+                    }}
+                  >
+                    {stat.value}
+                  </motion.div>
+                  <div className="text-gray-400 font-medium text-sm">{stat.label}</div>
+                </motion.div>
+              </FadeInWhenVisible>
             ))}
           </div>
         </div>
       </section>
 
       {/* Filters */}
-      <section className="py-12 bg-gray-900 sticky top-20 z-40 border-b border-gray-800" data-testid="filters-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sticky top-20 z-40 backdrop-blur-xl bg-black/80 border-b border-white/10" data-testid="filters-section">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex items-center justify-center space-x-2 flex-wrap gap-2">
             <Filter className="text-gray-400" size={20} />
-            {categories.map(category => (
-              <button
+            {categories.map((category, index) => (
+              <motion.button
                 key={category}
                 onClick={() => setFilter(category)}
-                className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                className={`px-6 py-3 rounded-full font-medium transition-all ${
                   filter === category
                     ? 'bg-green-600 text-white'
-                    : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'
+                    : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white'
                 }`}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.05 }}
                 data-testid={`filter-${category}`}
               >
                 {category === 'all' ? 'Todos' : category}
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>
       </section>
 
       {/* Achievements Timeline */}
-      <section className="py-20 bg-gray-950 relative" data-testid="timeline-section">
-        <div className="absolute inset-0 bg-racing-pattern opacity-5"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-32 relative" data-testid="timeline-section">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           {loading ? (
-            <div className="text-center text-gray-400">Cargando logros...</div>
+            <div className="text-center text-gray-400 text-xl">Cargando...</div>
           ) : (
-            <div className="space-y-16">
+            <div className="space-y-24">
               {Object.keys(achievementsByYear).sort((a, b) => b - a).map((year, yearIndex) => (
-                <div key={year} className="animate-slide-in-up" style={{ animationDelay: `${yearIndex * 0.1}s` }}>
-                  <div className="flex items-center mb-8">
-                    <div className="text-4xl font-bold text-green-600 mr-4">{year}</div>
-                    <div className="flex-1 h-1 bg-gradient-to-r from-green-600 to-transparent"></div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {achievementsByYear[year].map((achievement, index) => (
-                      <Card 
-                        key={achievement.id}
-                        className="bg-gray-800 border-gray-700 racing-card hover:border-yellow-600 transform hover:scale-105 transition-all"
-                        data-testid={`achievement-${year}-${index}`}
+                <FadeInWhenVisible key={year} delay={yearIndex * 0.1}>
+                  <div>
+                    <motion.div 
+                      className="flex items-center mb-12"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: "100%" }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.8, delay: 0.2 }}
+                    >
+                      <motion.div 
+                        className="text-5xl md:text-6xl font-bold text-yellow-500 mr-6"
+                        initial={{ opacity: 0, x: -50 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
                       >
-                        <CardHeader>
-                          <div className="flex items-center justify-between mb-4">
-                            {getPositionIcon(achievement.position)}
-                            <Badge className={`${getPositionBadge(achievement.position)} text-white font-bold text-lg px-3 py-1`}>
-                              {achievement.position}
-                            </Badge>
-                          </div>
-                          <CardTitle className="text-white text-xl">{achievement.title}</CardTitle>
-                          <CardDescription className="text-gray-400">
-                            <Badge variant="outline" className="border-green-600 text-green-500 mt-2">
-                              {achievement.category}
-                            </Badge>
-                          </CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-3">
-                          <p className="text-gray-300">{achievement.description}</p>
-                          <div className="pt-3 border-t border-gray-700">
-                            <p className="text-green-500 font-semibold flex items-center">
-                              <Star className="mr-2" size={16} />
-                              {achievement.pilot_name}
-                            </p>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
+                        {year}
+                      </motion.div>
+                      <div className="flex-1 h-1 bg-gradient-to-r from-yellow-500 via-green-600 to-transparent rounded-full"></div>
+                    </motion.div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {achievementsByYear[year].map((achievement, index) => (
+                        <motion.div
+                          key={achievement.id}
+                          initial={{ opacity: 0, y: 50 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, margin: "-50px" }}
+                          transition={{ 
+                            duration: 0.5, 
+                            delay: index * 0.1,
+                            ease: [0.25, 0.46, 0.45, 0.94]
+                          }}
+                          whileHover={{ y: -10 }}
+                        >
+                          <Card 
+                            className="bg-white/5 border-white/10 backdrop-blur-sm hover:bg-white/10 hover:border-yellow-500/50 transition-all duration-500 h-full"
+                            data-testid={`achievement-${year}-${index}`}
+                          >
+                            <CardHeader>
+                              <div className="flex items-center justify-between mb-4">
+                                {getPositionIcon(achievement.position)}
+                                <Badge className={`${getPositionBadge(achievement.position)} text-white font-bold text-lg px-4 py-1`}>
+                                  {achievement.position}
+                                </Badge>
+                              </div>
+                              <CardTitle className="text-white text-xl">{achievement.title}</CardTitle>
+                              <CardDescription>
+                                <Badge variant="outline" className="border-green-600 text-green-500 mt-2">
+                                  {achievement.category}
+                                </Badge>
+                              </CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-3">
+                              <p className="text-gray-300">{achievement.description}</p>
+                              <div className="pt-3 border-t border-white/10">
+                                <p className="text-green-500 font-semibold flex items-center">
+                                  <Star className="mr-2" size={16} />
+                                  {achievement.pilot_name}
+                                </p>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </motion.div>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                </FadeInWhenVisible>
               ))}
             </div>
           )}
-
-          {!loading && filteredAchievements.length === 0 && (
-            <div className="text-center text-gray-400 py-20">
-              <Trophy className="mx-auto mb-4 text-gray-600" size={48} />
-              <p className="text-xl">No se encontraron logros en esta categoría</p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Legacy Section */}
-      <section className="py-20 bg-gradient-to-b from-gray-900 to-green-900/30" data-testid="legacy-section">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Award className="mx-auto mb-6 text-yellow-500" size={56} />
-          <h2 className="text-4xl font-bold text-white mb-6">
-            Un Legado de Excelencia
-          </h2>
-          <p className="text-xl text-gray-300 mb-8">
-            Cada trofeo representa horas de entrenamiento, dedicación y trabajo en equipo. 
-            Nuestro palmarés no solo refleja victorias, sino el compromiso con la excelencia 
-            y el desarrollo continuo de nuestros pilotos.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-lg p-6 border border-gray-700">
-              <div className="text-3xl font-bold text-yellow-500 mb-2">100%</div>
-              <p className="text-gray-300">Dedicación y Compromiso</p>
-            </div>
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-lg p-6 border border-gray-700">
-              <div className="text-3xl font-bold text-yellow-500 mb-2">💪</div>
-              <p className="text-gray-300">Trabajo en Equipo</p>
-            </div>
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-lg p-6 border border-gray-700">
-              <div className="text-3xl font-bold text-yellow-500 mb-2">🏆</div>
-              <p className="text-gray-300">Pasión por la Victoria</p>
-            </div>
-          </div>
         </div>
       </section>
     </div>
